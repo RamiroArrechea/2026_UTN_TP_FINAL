@@ -1,0 +1,77 @@
+/* MENU LATERAL */
+/* Aside vertical izquierdo con iconos de navegación (como WhatsApp Web) */
+
+/* Celular: barra abajo, iconos en fila horizontal */
+.menu {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  order: 2;
+  padding: 8px 0;
+  border-top: 1px solid var(--borde);
+  background-color: var(--fondo);
+}
+
+/* En la pantalla de chat, en celular se oculta (solo conversación) */
+.menu-oculto-celular {
+  display: none;
+}
+
+/* Cada botón del menú */
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 50%;
+  border: none;
+  background-color: transparent;
+  color: var(--texto-suave);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-item:hover {
+  background-color: #e2e5e7;
+  color: var(--texto);
+}
+
+/* El icono SVG: 28px como WhatsApp, relleno con currentColor */
+.menu-icono {
+  width: 28px;
+  height: 28px;
+/*  fill: currentColor;   /* ← CORREGIDO: rellena el path */
+  stroke: none;          /* ← CORREGIDO: sin contorno */
+}
+
+/* Separador: en celular no tiene sentido (barra horizontal) */
+.menu-separador {
+  display: none;
+}
+
+/* Tablet y compu: barra vertical a la izquierda */
+@media (min-width: 768px) {
+  .menu,
+  .menu-oculto-celular {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 4px;
+    order: 0;
+    padding: 12px 4px;
+    border-top: none;
+    border-right: 1px solid var(--borde);
+    width: 64px;
+  }
+
+  /* El separador en desktop: "resorte invisible" que empuja hacia abajo */
+  .menu-separador {
+    display: block;
+    margin-top: auto;  /* ← CLAVE: ocupa todo el espacio libre arriba */
+    width: 32px;
+    height: 1px;
+    background-color: var(--borde);
+    margin-bottom: 8px;
+  }
+}

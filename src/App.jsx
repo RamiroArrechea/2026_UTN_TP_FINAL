@@ -1,52 +1,53 @@
 import React from 'react'
 import { Route, Routes } from 'react-router'
 import HomeScreen from './Screens/HomeScreen'
-import {LoginScreen} from './Screens/LoginScreen'
+import { LoginScreen } from './Screens/LoginScreen'
 import RegisterScreen from './Screens/RegisterScreen'
 import NotFoundScreen from './Screens/NotFoundScreen'
 import ContactDetailScreen from './Screens/ContactDetailScreen'
+import ContactProfileScreen from './Screens/ContactProfileScreen'
 import { ContactDetailContextProvider } from './Context/ContactDetailContext'
+import './index.css'
 
 export default function App() {
   return (
     <Routes>
-      
-      <Route 
-        path='/' 
-        element={<HomeScreen/>}
+
+      <Route
+        path='/'
+        element={<HomeScreen />}
       />
-      <Route 
-        path='/home' 
-        element={<HomeScreen/>}
+      <Route
+        path='/home'
+        element={<HomeScreen />}
       />
-      <Route 
-        path='/login' 
-        element={<LoginScreen/>}
+      <Route
+        path='/login'
+        element={<LoginScreen />}
       />
-      <Route 
+      <Route
         path='/register'
-        element={<RegisterScreen/>}
+        element={<RegisterScreen />}
       />
 
-      <Route element={<ContactDetailContextProvider/>}>
+      <Route element={<ContactDetailContextProvider />}>
 
-        <Route 
+        <Route
           path='/contact/:contact_id'
-          element={<ContactDetailScreen/>}
+          element={<ContactDetailScreen />}
         />
-        <Route 
+        <Route
           path='/contact/:contact_id/profile'
-          element={<ContactDetailScreen/>}
+          element={<ContactProfileScreen />}
         />
-
 
       </Route>
-      
-      <Route 
+
+      <Route
         path='/*'
-        element={<NotFoundScreen/>}
+        element={<NotFoundScreen />}
       />
-      
+
     </Routes>
   )
 }
