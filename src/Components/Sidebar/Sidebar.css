@@ -32,7 +32,7 @@
   width: 100%;
   padding: 10px 14px;
   border: 1px solid var(--borde);
-  border-radius: 8px;
+  border-radius: 20px;
   background-color: var(--fondo);
 }
 
@@ -51,4 +51,64 @@
   padding: 8px 16px;
   font-weight: bold;
   color: var(--verde-oscuro);
+}
+
+/* ======================================== */
+/* BOTONES FILTROS (Todos / No leídos / Favoritos) */
+/* ======================================== */
+
+.sidebar-filtros {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--borde);
+  overflow-x: auto; /* ← Permite scroll horizontal en móvil si es necesario */
+}
+
+.filtro-btn {
+  flex: 1; /* ← Los botones se distribuyen equitativamente */
+  min-width: 100px; /* ← Ancho mínimo para que no se aplasten */
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px; /* ← Forma de pill/chip */
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap; /* ← Evita que el texto se parta en 2 líneas */
+}
+
+.filtro-btn:hover {
+  background-color: #e2e5e7;
+}
+
+.filtro-btn.activo {
+  background-color: var(--verde);
+  color: var(--blanco);
+}
+
+.filtro-contador {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background-color: var(--blanco);
+  color: var(--verde-oscuro);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Responsive: en pantallas muy pequeñas, los botones se apilan */
+@media (max-width: 480px) {
+  .sidebar-filtros {
+    flex-wrap: wrap; /* ← Permite que los botones pasen a la siguiente línea */
+    justify-content: center;
+  }
+  
+  .filtro-btn {
+    flex: 0 1 auto; /* ← Ya no se estiran, ocupan su ancho natural */
+    min-width: 120px;
+  }
 }
