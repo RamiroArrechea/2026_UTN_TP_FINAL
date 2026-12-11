@@ -1,13 +1,26 @@
 import { createContext, useState } from "react"
-import { initialContactState } from "../data/contactData"
+// CAMBIO 1: Importamos también la versión
+import { initialContactState, DATA_VERSION } from "../data/contactData"
 
 export const ContactContext = createContext()
 
+// CAMBIO 2: Función modificada para comparar versiones
 function obtenerContactosIniciales() {
+    const versionGuardada = localStorage.getItem('contacts_version')
     const contactosGuardados = localStorage.getItem('contacts')
+
+    // Si la versión guardada es diferente a la del archivo, limpiamos y usamos el archivo
+    if (versionGuardada !== DATA_VERSION) {
+        localStorage.setItem('contacts_version', DATA_VERSION)
+        localStorage.setItem('contacts', JSON.stringify(initialContactState))
+        return initialContactState
+    }
+
+    // Si las versiones coinciden, usamos lo guardado en localStorage
     if (contactosGuardados !== null) {
         return JSON.parse(contactosGuardados)
     }
+
     return initialContactState
 }
 
