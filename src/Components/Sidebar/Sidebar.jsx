@@ -37,6 +37,7 @@ export default function Sidebar() {
 
   return (
     <aside className='sidebar'>
+      {/*Header del sideBar */}
       <header className='sidebar-header'>
         <h1 className='sidebar-titulo'>WhatsApp</h1>
         
@@ -69,7 +70,7 @@ export default function Sidebar() {
         </div>
       </header>
      
-
+      {/*BUSCADOR */}
       <div className='sidebar-buscador'>
         <label htmlFor='busqueda' className='solo-lector'>Buscar contactos por nombre</label>
         <input

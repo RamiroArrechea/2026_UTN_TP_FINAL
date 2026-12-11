@@ -1,7 +1,7 @@
 export const initialContactState = [
     {
-        nombre: 'Pepe',
-        mensajes_no_leidos: 0,
+        nombre: 'Papa',
+        mensajes_no_leidos: 1,
         id: 1,
         ultima_conexion: 'Hoy 17:30',
         estado: 'Baila y se feliz que la vida es una.',
@@ -15,22 +15,22 @@ export const initialContactState = [
             },
             {
                 id: 2,
-                autor: 'Pepe',
-                contenido: "Hola!",
+                autor: 'Papa',
+                contenido: "Hola, como andas!",
                 estado: "VISTO",
                 fecha: "Hoy a las 16:30"
             },
             {
                 id: 3,
                 autor: 'YO',
-                contenido: "Que tal?",
+                contenido: "bien, y vos? estas en tu casa, tomamos unos mates?",
                 estado: "RECIBIDO",
                 fecha: "Hoy a las 19:30"
             }
         ]
     },
     {
-        nombre: 'Maria',
+        nombre: 'Ma',
         mensajes_no_leidos: 0,
         id: 2,
         ultima_conexion: 'Hoy 14:30',
@@ -39,28 +39,35 @@ export const initialContactState = [
             {
                 id: 1,
                 autor: 'YO',
-                contenido: "Hola!",
+                contenido: "Hola ma!",
                 estado: "VISTO",
                 fecha: "Hoy a las 15:30"
             },
             {
                 id: 2,
-                autor: 'Maria',
-                contenido: "Hola!",
+                autor: 'Ma',
+                contenido: "Hola! como estas?",
                 estado: "VISTO",
                 fecha: "Hoy a las 16:30"
             },
             {
                 id: 3,
                 autor: 'YO',
-                contenido: "Nos vemos mañana?",
+                contenido: "Bien, sabes que estaba hablando con papa y me dejo en visto ¿todo bien?",
+                estado: "RECIBIDO",
+                fecha: "Hoy a las 19:30"
+            },
+            {
+                id: 4,
+                autor: 'Ma',
+                contenido: "dale, ahora veo qeu paso",
                 estado: "RECIBIDO",
                 fecha: "Hoy a las 19:30"
             }
         ]
     },
     {
-        nombre: 'Laura',
+        nombre: 'Amor',
         mensajes_no_leidos: 1,
         id: 3,
         ultima_conexion: 'Hoy 12:10',
@@ -68,22 +75,22 @@ export const initialContactState = [
         mensajes: [
             {
                 id: 1,
-                autor: 'Laura',
-                contenido: "Ya entregaste el TP?",
+                autor: 'YO',
+                contenido: "hola amor, como estas? sigue en pie lo de mañana?",
                 estado: "VISTO",
                 fecha: "Hoy a las 11:45"
             },
             {
                 id: 2,
-                autor: 'YO',
-                contenido: "Todavia no, lo subo esta semana",
+                autor: 'Amor',
+                contenido: "no, quiero quedarme en casa!",
                 estado: "VISTO",
                 fecha: "Hoy a las 11:50"
             },
             {
                 id: 3,
-                autor: 'Laura',
-                contenido: "Dale, avisame si necesitas ayuda",
+                autor: 'YO',
+                contenido: "Dale, nos quedamos viendo una peli",
                 estado: "VISTO",
                 fecha: "Hoy a las 12:05"
             }

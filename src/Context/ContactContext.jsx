@@ -4,11 +4,17 @@ import { initialContactState } from "../data/contactData"
 export const ContactContext = createContext()
 
 function obtenerContactosIniciales() {
+    // MODO DESARROLLO: Siempre leer desde el archivo (ignorar localStorage)
+    // ANTES DE ENTREGAR: Descomentar las líneas de localStorage y comentar el return directo
+    return initialContactState
+    
+    /* 
     const contactosGuardados = localStorage.getItem('contacts')
     if (contactosGuardados !== null) {
         return JSON.parse(contactosGuardados)
     }
     return initialContactState
+    */
 }
 
 // NUEVO: Función para recuperar el usuario guardado
