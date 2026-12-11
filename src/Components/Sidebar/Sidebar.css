@@ -100,6 +100,59 @@
   font-weight: bold;
 }
 
+/* Contenedor de botones del header: los empuja a la derecha */
+.sidebar-header-botones {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Botón circular del header */
+.btn-header {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background-color: #25D366; /* Verde WhatsApp */
+  color: var(--blanco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-header:hover {
+  background-color: #1ebe5d; /* Verde un poco más oscuro al hacer hover */
+}
+
+/* Icono SVG dentro del botón */
+.btn-header-icono {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Botón transparente para los 3 puntitos */
+.btn-header-transparente {
+  background-color: transparent;
+}
+
+.btn-header-transparente:hover {
+  background-color: rgba(255, 255, 255, 0.15); /* Efecto hover sutil */
+}
+
+/* Forzamos el color blanco para el icono de los puntitos */
+.btn-header-transparente .btn-header-icono {
+  fill: var(--blanco);  /* ← Cambiado de stroke a fill */
+  stroke: none;          /* ← Sin contorno */
+}
+
 /* Responsive: en pantallas muy pequeñas, los botones se apilan */
 @media (max-width: 480px) {
   .sidebar-filtros {

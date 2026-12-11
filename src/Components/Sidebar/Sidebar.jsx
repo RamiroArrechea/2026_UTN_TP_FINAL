@@ -40,16 +40,35 @@ export default function Sidebar() {
       <header className='sidebar-header'>
         <h1 className='sidebar-titulo'>WhatsApp</h1>
         
-        {/* Proxiamento boton con + */}
+        <div className='sidebar-header-botones'>
+            {/* Botón de los 3 puntitos */}
+          <button 
+            type='button' 
+            className='btn-header btn-header-transparente' 
+            title='Menú' 
+            aria-label='Menú'
+          >
+            <svg className='btn-header-icono' viewBox='0 0 24 24'>
+              <circle cx="12" cy="5" r="2" />
+              <circle cx="12" cy="12" r="2" />
+              <circle cx="12" cy="19" r="2" />
+            </svg>  
+          </button>
 
+          {/* Botón verde del "+" */}
+          <button 
+            type='button' 
+            className='btn-header' 
+            title='Nuevo chat - Crtl+Alt+N' 
+            aria-label='Nuevo chat'
+          >
+            <svg className='btn-header-icono' viewBox='0 0 24 24'>
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+        </div>
       </header>
-      
-      { /*Ya  no mostramos el saludo, pero si querés mantenerlo, podés descomentar esta parte: */
-       /* 
-        result.usuario !== ''
-        &&
-        <p className='sidebar-saludo'>Hola, {result.usuario}</p>
-      */}
+     
 
       <div className='sidebar-buscador'>
         <label htmlFor='busqueda' className='solo-lector'>Buscar contactos por nombre</label>
